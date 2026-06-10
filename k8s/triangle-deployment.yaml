@@ -1,22 +1,24 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: triangle
   labels:
-    app: triangle
+    io.kompose.service: triangle
+  name: triangle
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: triangle
+      io.kompose.service: triangle
   template:
     metadata:
       labels:
-        app: triangle
+        io.kompose.service: triangle
     spec:
       containers:
-        - name: triangle
-          image: triangle
-          imagePullPolicy: Never
+        - image: triangle
+          name: triangle
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5001
+              protocol: TCP
+      restartPolicy: Always

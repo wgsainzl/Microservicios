@@ -1,22 +1,24 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: square
   labels:
-    app: square
+    io.kompose.service: square
+  name: square
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: square
+      io.kompose.service: square
   template:
     metadata:
       labels:
-        app: square
+        io.kompose.service: square
     spec:
       containers:
-        - name: square
-          image: square
-          imagePullPolicy: Never
+        - image: square
+          name: square
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5002
+              protocol: TCP
+      restartPolicy: Always
